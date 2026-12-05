@@ -36,6 +36,19 @@ Captured live traffic between the Windows 11 client (`192.168.128.3`) and Ubuntu
 
 ![Encrypted SSH Stream](ssh-encrypted.png)
 
+### 4. Network & Port Scanning (Nmap)
+Ran Nmap from the Windows 11 client (`192.168.128.3`) against the Ubuntu server (`192.168.128.2`) to validate firewall enforcement and fingerprint exposed services:
+
+```cmd
+nmap -Pn -n -sV -p 22,80 192.168.128.2
+```
+
+* **Firewall Validation:** Out of the top 1,000 TCP ports scanned, `ufw` silently dropped 998 ports (`filtered`), exposing only `22/tcp (ssh)` and `80/tcp (http)`.
+* **Service Enumeration (`-sV`):** Verified how version detection reveals the underlying OpenSSH and Nginx banners, demonstrating the importance of patch management and minimizing service banner exposure.
+
+![Nmap Port and Service Scan](nmap-scan.png)
+
+
 ## Troubleshooting & Lessons Learned
 
 * **APT Repository Clock Drift:** Resolved `Release file is not valid yet` errors after VM suspension by syncing system date and time before running package updates.
